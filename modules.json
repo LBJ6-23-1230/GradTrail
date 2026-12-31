@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "kaoyan",
+    "id": "pace.kaoyan",
+    "name": "考研",
+    "label": "研习室",
+    "theme": "violet",
+    "art": "campus",
+    "maxMinutes": 1440,
+    "enabled": true
+  }
+]

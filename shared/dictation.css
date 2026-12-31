@@ -1,0 +1,139 @@
+.voice-check,
+.dictate-btn {
+  --voice: var(--green, #6350bd);
+}
+button.dictate-btn {
+  border: 0;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--voice) 8%, white);
+  color: var(--voice);
+  font-size: 13px;
+  cursor: pointer;
+}
+.dictate-btn[aria-expanded='true'],
+.dictate-btn:hover:not(:disabled) {
+  background: var(--voice);
+  color: white;
+  opacity: 1;
+}
+.askbox .dictate-btn span {
+  display: none;
+}
+.askbox input[aria-label] {
+  min-width: 0;
+  flex: 1;
+}
+section.voice-check {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--voice) 22%, white);
+  background: color-mix(in srgb, var(--voice) 5%, white);
+  color: var(--voice);
+  font-size: 13px;
+  box-shadow: 0 6px 20px #14204608;
+}
+.voice-check .vc-line,
+.voice-check b,
+.voice-check button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.voice-check b {
+  font-size: 13px;
+  margin-right: auto;
+}
+.voice-check button,
+.voice-check select {
+  font: inherit;
+  color: inherit;
+  width: auto;
+  min-height: 30px;
+  height: auto;
+  padding: 4px 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.voice-check select,
+.voice-check button:not(.vc-accept, .vc-stop, .vc-start):hover {
+  background: #fff;
+}
+.voice-check button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+.voice-check small {
+  display: block;
+  color: #565b70;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.voice-check textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 62px;
+  max-height: 185px;
+  resize: vertical;
+  padding: 9px;
+  background: #fff;
+  border: 1px solid #d8dfea;
+  border-radius: 9px;
+  color: #20273b;
+}
+.voice-check .vc-accept,
+.voice-check .vc-start:only-child {
+  margin-left: auto;
+  background: var(--voice);
+  color: white;
+  padding: 6px 10px;
+}
+.voice-check .vc-stop {
+  margin-left: auto;
+  background: #ffebe9;
+  color: #be353d;
+}
+.voice-check button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chat:has(.voice-check) {
+  overflow: auto;
+}
+.chat:has(.voice-check) .prompt-row {
+  display: none;
+}
+.chat:has(.voice-check) .thread {
+  min-height: 55px;
+}
+.chat .voice-check + .composer {
+  flex: none;
+}
+@media (max-width: 600px) {
+  .composer .dictate-btn span {
+    display: none;
+  }
+  .voice-check .vc-line {
+    gap: 3px;
+  }
+  .voice-check button,
+  .voice-check select {
+    padding: 4px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,572 @@
+.scenery-choice,
+.scenery-label,
+.scenery-choice button,
+.immersion button,
+.scene-top,
+.scene-top > div,
+.scene-controls,
+.scene-tabs,
+.scene-project {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.scenery-choice {
+  position: relative;
+  isolation: isolate;
+  justify-content: space-between;
+  color: white;
+  padding: 14px 16px;
+  min-height: 77px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #293d58;
+}
+.scenery-choice img,
+.scenery-choice:after,
+.lake,
+.lake img,
+.lake canvas,
+.lake:after {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.scenery-choice img {
+  object-position: 50% 53%;
+  z-index: -2;
+}
+.scenery-choice:after {
+  content: '';
+  background: linear-gradient(100deg, #081934ae, transparent 81%);
+  z-index: -1;
+}
+.scenery-label b {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+.scenery-label small {
+  display: block;
+  color: #ffffffc9;
+}
+.scenery-choice button,
+.immersion button {
+  color: white;
+  padding: 9px 14px;
+  font-size: 14px;
+  border-radius: 32px;
+  background: #10233959;
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff40;
+  justify-content: center;
+}
+.scenery-choice button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.scenery-choice i {
+  width: 31px;
+  height: 18px;
+  padding: 2px;
+  background: #ffffff55;
+  border-radius: 24px;
+  display: flex;
+}
+.scenery-choice i:empty:before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+.scenery-choice [aria-checked='true'] i {
+  justify-content: flex-end;
+  background: #d4ffed;
+}
+.scenery-choice i svg {
+  color: white;
+  padding: 1px;
+  background: #207e70;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+body:has(dialog.immersion[open]) {
+  overflow: hidden;
+}
+dialog.immersion {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  inset: 0;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  background: #112237;
+  color: white;
+  isolation: isolate;
+  --scene-pad: clamp(18px, 3.2vw, 60px);
+}
+dialog.immersion > * {
+  margin: 0;
+}
+dialog.immersion::backdrop {
+  background: #112237;
+}
+.immersion button:hover:not(:disabled) {
+  background: #fff3;
+}
+.immersion button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.lake {
+  z-index: -1;
+}
+.lake canvas {
+  transition: opacity 0.6s ease;
+}
+.lake:after {
+  content: '';
+  background:
+    linear-gradient(#0b1e354d, transparent 22%, transparent 63%, #06162693),
+    radial-gradient(ellipse 45% 33% at center, #06122154, transparent);
+}
+.scene-top {
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--scene-pad));
+  left: var(--scene-pad);
+  right: var(--scene-pad);
+  justify-content: space-between;
+}
+.scene-top button {
+  height: 42px;
+  min-width: 42px;
+}
+.scene-top button[aria-label] {
+  padding: 0;
+}
+.scene-time {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  max-width: 98%;
+  text-shadow:
+    0 2px 9px #0b163548,
+    0 3px 32px #0a18336e;
+}
+.scene-project {
+  width: fit-content;
+  justify-content: center;
+  font-size: clamp(13px, 1.25vw, 18px);
+  max-width: min(80vw, 460px);
+  margin: auto;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.scene-project span {
+  width: 8px;
+  height: 8px;
+  background: #aaffdc;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 15px #93ffd2;
+}
+.scene-project span.rest {
+  background: #ffe2a6;
+}
+.scene-project i {
+  height: 14px;
+  width: 1px;
+  background: #ffffff7a;
+  margin: 0 5px;
+}
+.scene-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    300 clamp(48px, min(12vw, 21vh), 200px)/1.16 'Segoe UI Light',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  margin-block: 1.2vh 2vh;
+}
+.scene-clock span {
+  display: flex;
+  align-items: center;
+}
+.scene-clock span + span:before {
+  content: '';
+  width: 0.061em;
+  height: 0.061em;
+  margin: 0 0.14em 0.29em 0.19em;
+  background: #fffe;
+  border-radius: 50%;
+  box-shadow: 0 0.32em #fffe;
+}
+.scene-line {
+  width: 74%;
+  margin: auto;
+  background: #ffffff52;
+  height: 3px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.scene-line div {
+  height: 100%;
+  background: white;
+  transform-origin: left;
+  transition: transform 0.45s linear;
+}
+.scene-bottom {
+  position: absolute;
+  inset: auto 0 max(env(safe-area-inset-bottom), clamp(20px, 5vh, 61px));
+  display: grid;
+  justify-items: center;
+  gap: min(5vh, 52px);
+}
+.scene-controls button {
+  min-width: 126px;
+  min-height: 49px;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+}
+.scene-controls button:first-child,
+.scene-controls button:first-child:hover:not(:disabled) {
+  background: #fff;
+  color: #19304a;
+}
+.scene-tabs {
+  padding: 4px;
+  background: #0a192f70;
+  border-radius: 40px;
+  gap: 3px;
+  backdrop-filter: blur(18px);
+}
+.scene-tabs button {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  opacity: 0.8;
+  padding: 6px 14px 6px 6px;
+  font-size: 13px;
+}
+.scene-tabs button[aria-pressed='true'] {
+  opacity: 1;
+  background: #ffffff38;
+}
+.scene-hint {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #09192bd6;
+  border-radius: 18px;
+  padding: 6px 16px;
+}
+.composer:focus-within {
+  border-color: var(--green);
+  box-shadow:
+    0 0 0 3px #7759c20d,
+    0 6px 18px #4735860b;
+}
+.composer textarea {
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.composer .row {
+  border-top: 1px solid #f0eef6;
+  padding-top: 10px;
+}
+.composer .dictate-btn {
+  padding: 8px 10px;
+}
+.chat .thread .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.thread .empty > svg {
+  width: 60px;
+  height: 60px;
+  background: var(--pale);
+  color: var(--green);
+  border-radius: 19px;
+  padding: 15px;
+}
+@media (max-width: 550px) {
+  .scenery-choice {
+    padding: 11px 10px;
+    gap: 3px;
+    min-height: 70px;
+  }
+  .scenery-label > svg {
+    display: none;
+  }
+  .scenery-choice button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .scene-top button {
+    height: 37px;
+    min-width: 37px;
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+  .scene-clock {
+    font-size: 18vw;
+  }
+  .scene-project {
+    font-size: 14px;
+  }
+  .scene-controls button {
+    min-width: 112px;
+  }
+  .scene-bottom {
+    bottom: 8vh;
+  }
+  .composer .dictate-btn {
+    padding: 7px;
+  }
+}
+@media (max-height: 550px) {
+  .scene-top {
+    top: 12px;
+  }
+  .scene-time {
+    top: 42%;
+  }
+  .scene-bottom {
+    bottom: 12px;
+    gap: 7px;
+  }
+  .scene-controls button {
+    min-height: 36px;
+    padding: 6px;
+  }
+
+  .scene-clock {
+    font-size: min(16vw, 18vh);
+    margin-block: 0 1vh;
+  }
+}
+
+.scenery-choice .scenery-label {
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  padding: 3px 4px;
+  backdrop-filter: none;
+}
+.scenery-label small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.scenery-label:hover small {
+  color: white;
+  text-decoration: underline;
+}
+.scene-about {
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  color: white;
+  text-shadow: 0 2px 12px #071022aa;
+}
+.scene-about h2 {
+  font-size: clamp(25px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+}
+.scene-about p {
+  color: white;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.immersion .scene-about button,
+.immersion .scene-about button:hover {
+  background: white;
+  color: #1e3349;
+  padding: 12px 24px;
+  font-weight: 600;
+}
+.immersion:has(.scene-about) .lake:after {
+  background: linear-gradient(#0b1e354b, transparent 32%, #051021ad);
+}
+.lake[data-view='sea']:after {
+  background:
+    linear-gradient(#0b1e355e, transparent 22%, transparent 65%, #06162688),
+    radial-gradient(ellipse 43% 27% at 50% 46%, #12162477, transparent);
+}
+.immersion .scene-tabs {
+  background: #0a192f91;
+  border: 1px solid #fff3;
+  max-width: calc(100vw - 16px);
+}
+.scene-tabs button {
+  white-space: nowrap;
+  opacity: 0.86;
+}
+.scene-tabs img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #fff5;
+}
+.scene-tabs button[aria-pressed='true'] img {
+  border: 2px solid #fff;
+}
+.scene-tabs button[aria-pressed='true'] {
+  background: #ffffff40;
+}
+.scene-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  max-width: calc(100vw - 40px);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  color: white;
+  background: #12203399;
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff35;
+}
+.scene-level input[type='range'] {
+  width: 106px;
+  padding: 0;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: white;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.scene-top {
+  z-index: 2;
+}
+.scene-audio button[aria-pressed='true'] {
+  background: white;
+  color: #173447;
+}
+.scene-audio button[aria-pressed='true']:hover {
+  background: #f2f6fd;
+}
+@media (max-width: 720px) {
+  .scene-tabs button[aria-pressed='false'] span {
+    display: none;
+  }
+  .scene-tabs button[aria-pressed='false'] {
+    padding: 5px;
+  }
+  .scene-tabs button {
+    gap: 6px;
+    min-width: 0;
+  }
+  .scene-tabs img {
+    width: 32px;
+    height: 32px;
+  }
+  .scene-bottom {
+    gap: 4vh;
+    bottom: max(4vh, env(safe-area-inset-bottom));
+  }
+  .scene-clock {
+    font-size: 17.8vw;
+  }
+}
+@media (max-width: 360px) {
+  .scene-tabs button {
+    font-size: 12px;
+    padding: 4px 8px 4px 4px;
+  }
+  .scene-tabs img {
+    width: 28px;
+    height: 28px;
+  }
+  .scene-top > div {
+    gap: 5px;
+  }
+  .scene-about p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 550px) {
+  .scene-bottom {
+    bottom: 10px;
+    gap: 6px;
+  }
+  .scene-tabs img {
+    width: 24px;
+    height: 24px;
+  }
+  .scene-tabs button {
+    padding: 3px 9px 3px 3px;
+  }
+  .scene-time {
+    top: 41%;
+  }
+  .scene-about {
+    gap: 6px;
+  }
+  .scene-about p {
+    margin: 0;
+  }
+  .immersion .scene-about button {
+    padding: 8px 17px;
+  }
+  .scene-level {
+    top: 0;
+    right: calc(50% - 94px);
+  }
+}
+@media (max-height: 550px) and (max-width: 840px) {
+  .scene-level {
+    top: calc(100% + 4px);
+    right: 0;
+  }
+}
+
+/* Keep the clock above the lamp and sunset when a narrow crop brings them to the center. */
+@media (max-aspect-ratio: 1/1) and (min-height: 551px) {
+  .lake:is([data-view='rain'], [data-view='sea']) ~ .scene-time {
+    top: 35%;
+  }
+  .lake[data-view='sea']:after {
+    background:
+      linear-gradient(#0b1e354d, transparent 21%, transparent 65%, #06162688),
+      radial-gradient(ellipse 67% 23% at 50% 35%, #32192584, transparent);
+  }
+}
