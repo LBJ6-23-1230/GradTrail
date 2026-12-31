@@ -83,6 +83,7 @@ try {
       file('time.csv', Buffer.from('日期,项目,时长(分钟)\n' + dateKey() + ',数据结构,45'), 'text/csv'),
     )
   await click('确认导入')
+  await page.locator('dialog').filter({ hasText: '确认导入' }).waitFor({ state: 'detached' })
   await see('数据结构')
   const sheet = Buffer.from(
     zipSync({
@@ -95,7 +96,12 @@ try {
   )
   await page.getByLabel('导入时长文件').setInputFiles(file('study.xlsx', sheet))
   await click('确认导入')
+  await page.locator('dialog').filter({ hasText: '确认导入' }).waitFor({ state: 'detached' })
   await see('概率论')
+  await go('home')
+  // CSV and Excel total 60 minutes, plus the short stopwatch session above.
+  const progress = await page.getByLabel('今日学习进度').evaluate((el) => (el as HTMLProgressElement).position)
+  assert.ok(progress >= 0.5 && progress < 0.51, 'expected half of the 120 minute goal, got ' + progress)
   await go('bottles')
   await click('记录成果')
   await page.getByPlaceholder(/今天学会/).fill('掌握了二叉树的三种遍历。')

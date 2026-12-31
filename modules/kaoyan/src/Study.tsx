@@ -87,7 +87,7 @@ export function Dashboard() {
           <p>
             已学 <b>{span(today)}</b>　/　目标 {s.goal} 分钟
           </p>
-          <progress aria-label="今日学习进度" max={Math.max(1, s.goal * 60)} value={today} />
+          <progress aria-label="今日学习进度" max={Math.max(1, s.goal * 60_000)} value={today} />
         </div>
         <Punch />
       </section>
